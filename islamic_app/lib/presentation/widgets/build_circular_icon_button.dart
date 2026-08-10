@@ -19,14 +19,14 @@ class Buildcirculariconbutton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: AppColors.card,
+          color: AppColors.darkBrown,
           shape: BoxShape.circle,
           border: Border.all(
-            color: AppColors.primary.withValues(alpha: 0.15),
+            color: AppColors.background.withValues(alpha: 0.15),
             width: 1,
           ),
         ),
-        child: Icon(icon, size: 20, color: AppColors.text),
+        child: Icon(icon, size: 28, color: AppColors.background),
       ),
     );
   }

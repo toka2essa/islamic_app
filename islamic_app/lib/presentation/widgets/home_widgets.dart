@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:islamic_app/app/app_pages.dart';
 import 'package:islamic_app/core/theme/colors_theme.dart';
 import 'package:islamic_app/core/theme/font_theme.dart';
-import 'package:islamic_app/presentation/widgets/buildCircularIconButton.dart';
-import 'package:islamic_app/presentation/widgets/buildDotsIndicator.dart';
+import 'package:islamic_app/presentation/widgets/build_circular_icon_button.dart';
+import 'package:islamic_app/presentation/widgets/build_dots_indicator.dart';
 
 /// 1. Top Header Widget (Greeting, Location Chip, Notification & Search)
 class HomeTopHeader extends StatelessWidget {
@@ -14,23 +16,20 @@ class HomeTopHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         const Text(
-          'أهلاً بك',
+          'مرحبًا بكم في أَوَّابٌ',
           style: TextStyle(
-            fontFamily: AppFonts.serifDisplay,
-            fontSize: 20,
+            fontFamily: AppFonts.serifText,
+            fontSize: 30,
             fontWeight: AppFonts.bold,
             color: AppColors.text,
           ),
         ),
         Row(
           children: [
-            Buildcirculariconbutton(
-              icon: Icons.search_rounded,
-              onTap: () {},
-            ),
             const SizedBox(width: 10),
             Buildcirculariconbutton(
               icon: Icons.notifications_none_rounded,
+
               onTap: () {},
             ),
           ],
@@ -185,17 +184,45 @@ class HomeScientificCategories extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Map<String, dynamic>> categories = [
-      {'title': 'تفسير القرآن', 'icon': Icons.menu_book_rounded},
-      {'title': 'الحديث النبوي', 'icon': Icons.auto_awesome_mosaic_rounded},
-      {'title': 'السيرة النبوية', 'icon': Icons.mosque_rounded},
+      {
+        'title': 'القرآن الكريم',
+        'icon': Icons.menu_book_rounded,
+        'route': AppPages.quran,
+      },
+      {
+        'title': 'الحديث النبوي',
+        'icon': Icons.auto_awesome_mosaic_rounded,
+        'route': AppPages.hadiths,
+      },
+      {
+        'title': 'الأدعية والأذكار',
+        'icon': Icons.volunteer_activism_rounded,
+        'route': AppPages.duas,
+      },
+      {
+        'title': 'أسماء الله الحسنى',
+        'icon': Icons.fingerprint_rounded,
+        'route': AppPages.allahNames,
+      },
     ];
 
-    return Row(
-      children: categories.map((cat) {
-        return Expanded(
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        childAspectRatio: 1.3,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+      ),
+      itemCount: categories.length,
+      itemBuilder: (context, index) {
+        final cat = categories[index];
+        return InkWell(
+          onTap: () => context.push(cat['route'] as String),
+          borderRadius: BorderRadius.circular(16),
           child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
             decoration: BoxDecoration(
               color: AppColors.card,
               borderRadius: BorderRadius.circular(16),
@@ -239,6 +266,8 @@ class HomeScientificCategories extends StatelessWidget {
                 Text(
                   cat['title'] as String,
                   textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontFamily: AppFonts.sans,
                     fontSize: 13,
@@ -250,7 +279,96 @@ class HomeScientificCategories extends StatelessWidget {
             ),
           ),
         );
-      }).toList(),
+      },
+    );
+  }
+}
+
+/// 4.5. Islamic Tools Widget
+class HomeIslamicTools extends StatelessWidget {
+  const HomeIslamicTools({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> tools = [
+      {
+        'title': 'الأحداث الإسلامية',
+        'icon': Icons.event_note_rounded,
+        'route': AppPages.islamicEvents,
+      },
+      {
+        'title': 'الشهور الهجرية',
+        'icon': Icons.calendar_month_rounded,
+        'route': AppPages.islamicMonths,
+      },
+      {
+        'title': 'دليل الزكاة',
+        'icon': Icons.account_balance_wallet_rounded,
+        'route': AppPages.zakatGuide,
+      },
+      {
+        'title': 'أسماء المواليد',
+        'icon': Icons.child_care_rounded,
+        'route': AppPages.islamicNames,
+      },
+    ];
+
+    return SizedBox(
+      height: 90,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        itemCount: tools.length,
+        itemBuilder: (context, index) {
+          final tool = tools[index];
+          return InkWell(
+            onTap: () => context.push(tool['route'] as String),
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              width: 140,
+              margin: const EdgeInsets.only(left: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+              decoration: BoxDecoration(
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.02),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    tool['icon'] as IconData,
+                    color: AppColors.primary,
+                    size: 28,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    tool['title'] as String,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: AppFonts.sans,
+                      fontSize: 12,
+                      fontWeight: AppFonts.bold,
+                      color: AppColors.text,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }
