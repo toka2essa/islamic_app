@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../cubit/app_cubit.dart';
-import '../cubit/app_state.dart';
+import 'package:islamic_app/presentation/cubit/app_cubit.dart';
+import 'package:islamic_app/presentation/cubit/app_state.dart';
 import '../widgets/allah_name_card.dart';
 
 class AllahNamesScreen extends StatefulWidget {
@@ -22,15 +22,13 @@ class _AllahNamesScreenState extends State<AllahNamesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('أسماء الله الحسنى'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('أسماء الله الحسنى'), centerTitle: true),
       body: BlocBuilder<AppCubit, AppState>(
         builder: (context, state) {
           if (state.status == AppStatus.loading && state.allahNames.isEmpty) {
             return const Center(child: CircularProgressIndicator());
-          } else if (state.status == AppStatus.success || state.allahNames.isNotEmpty) {
+          } else if (state.status == AppStatus.success ||
+              state.allahNames.isNotEmpty) {
             return GridView.builder(
               padding: const EdgeInsets.all(16),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -60,7 +58,7 @@ class _AllahNamesScreenState extends State<AllahNamesScreen> {
                       context.read<AppCubit>().fetchAllahNames();
                     },
                     child: const Text('Retry'),
-                  )
+                  ),
                 ],
               ),
             );

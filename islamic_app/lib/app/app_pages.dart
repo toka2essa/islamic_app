@@ -10,4 +10,5 @@ class AppPages {
   static const islamicMonths = '/islamicMonths';
   static const islamicNames = '/islamicNames';
   static const zakatGuide = '/zakatGuide';
+  static const sebha = '/sebha';
 }

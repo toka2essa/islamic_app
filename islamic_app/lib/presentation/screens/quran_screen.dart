@@ -5,6 +5,7 @@ import 'package:islamic_app/core/theme/font_theme.dart';
 import '../cubit/app_cubit.dart';
 import '../cubit/app_state.dart';
 import '../widgets/surah_card.dart';
+import 'surah_detail_screen.dart';
 
 class QuranScreen extends StatefulWidget {
   const QuranScreen({super.key});
@@ -120,14 +121,9 @@ class _QuranScreenState extends State<QuranScreen> {
                       return SurahCard(
                         surah: surah,
                         onTap: () {
-                          // Show "Coming Soon" Snackbar
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'شاشة القراءة قريباً إن شاء الله...',
-                                style: TextStyle(fontFamily: AppFonts.sans),
-                              ),
-                              behavior: SnackBarBehavior.floating,
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (context) => SurahDetailScreen(surah: surah),
                             ),
                           );
                         },

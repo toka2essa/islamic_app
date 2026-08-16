@@ -10,9 +10,7 @@ final sl = GetIt.instance; // sl: service locator
 
 Future<void> init() async {
   // App Cubit
-  sl.registerFactory(
-    () => AppCubit(appRepository: sl()),
-  );
+  sl.registerFactory(() => AppCubit(appRepository: sl()));
 
   // Repository
   sl.registerLazySingleton<AppRepository>(

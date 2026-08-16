@@ -43,6 +43,8 @@ dependencies:
   firebase_core: ^4.13.0
   cloud_firestore: ^6.8.0
   equatable: ^2.1.0
+  http: ^1.2.1
+  geolocator: ^13.0.2
 
 dev_dependencies:
   flutter_test:
@@ -88,6 +90,21 @@ flutter:
     - assets/images/maab_logo_hq.png
     - assets/images/mihrab_arch.jpg
     - assets/images/home_bg.png
+    - assets/images/fajr_bg.jpg
+    - assets/images/dhuhr_bg.jpg
+    - assets/images/asr_bg.jpg
+    - assets/images/maghrib_bg.jpg
+    - assets/images/isha_bg.jpg
+    - assets/images/quran_bg.jpg
+    - assets/images/quran_thumb.jpg
+    - assets/images/allah_names_thumb.jpg
+    - assets/images/azkar_thumb.jpg
+    - assets/images/cartoon_mosque_thumb.jpg
+    - assets/images/fajr_to_dhuhr_banner.jpg
+    - assets/images/dhuhr_to_asr_banner.jpg
+    - assets/images/adhkar_dusk_banner.jpg
+    - assets/images/maghrib_to_fajr_banner.jpg
+    - assets/data/adhkar.json
 
 
 

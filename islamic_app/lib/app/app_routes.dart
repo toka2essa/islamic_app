@@ -12,8 +12,10 @@ import 'package:islamic_app/presentation/screens/islamic_events_screen.dart';
 import 'package:islamic_app/presentation/screens/islamic_months_screen.dart';
 import 'package:islamic_app/presentation/screens/islamic_names_screen.dart';
 import 'package:islamic_app/presentation/screens/zakat_guide_screen.dart';
+import 'package:islamic_app/presentation/screens/sebha_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
+
 final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: AppPages.splash,
@@ -61,6 +63,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppPages.zakatGuide,
       builder: (context, state) => const ZakatGuideScreen(),
+    ),
+    GoRoute(
+      path: AppPages.sebha,
+      builder: (context, state) => const SebhaScreen(),
     ),
   ],
 );

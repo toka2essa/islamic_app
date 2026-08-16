@@ -10,11 +10,28 @@ import 'package:islamic_app/presentation/cubit/app_cubit.dart';
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-  
-  await Firebase.initializeApp();
-  await di.init();
-  
-  runApp(const MyApp());
+
+  try {
+    await Firebase.initializeApp();
+    await di.init();
+    runApp(const MyApp());
+  } catch (e) {
+    FlutterNativeSplash.remove();
+    runApp(MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(
+              'Error initializing app:\n$e', 
+              textDirection: TextDirection.ltr,
+              style: const TextStyle(color: Colors.red),
+            ),
+          ),
+        ),
+      ),
+    ));
+  }
 }
 
 class MyApp extends StatelessWidget {

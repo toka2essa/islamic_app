@@ -137,6 +137,19 @@ class AppCubit extends Cubit<AppState> {
     );
   }
 
-  // Future methods for other features:
-  // Future<void> fetchSurahs() async { ... }
+  Future<void> fetchAyahs(int surahId) async {
+    emit(state.copyWith(status: AppStatus.loading, currentAyahs: []));
+
+    final result = await appRepository.getAyahs(surahId);
+
+    result.fold(
+      (failure) => emit(
+        state.copyWith(status: AppStatus.error, errorMessage: failure.message),
+      ),
+      (ayahs) => emit(
+        state.copyWith(status: AppStatus.success, currentAyahs: ayahs),
+      ),
+    );
+  }
 }
+
