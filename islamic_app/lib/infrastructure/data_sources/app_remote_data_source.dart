@@ -26,9 +26,14 @@ class AppRemoteDataSourceImpl implements AppRemoteDataSource {
   @override
   Future<List<AllahNameModel>> getAllahNames() async {
     try {
-      final snapshot = await firestore.collection('allah_names').orderBy('number').get();
+      final snapshot = await firestore
+          .collection('allah_names')
+          .orderBy('number')
+          .get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) => AllahNameModel.fromFirestore(doc)).toList();
+        return snapshot.docs
+            .map((doc) => AllahNameModel.fromFirestore(doc))
+            .toList();
       }
     } catch (_) {}
     return AppLocalDataFallback.allahNames;
@@ -37,9 +42,14 @@ class AppRemoteDataSourceImpl implements AppRemoteDataSource {
   @override
   Future<List<SurahModel>> getSurahs() async {
     try {
-      final snapshot = await firestore.collection('surahs').orderBy('number').get();
+      final snapshot = await firestore
+          .collection('surahs')
+          .orderBy('number')
+          .get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) => SurahModel.fromFirestore(doc)).toList();
+        return snapshot.docs
+            .map((doc) => SurahModel.fromFirestore(doc))
+            .toList();
       }
     } catch (_) {}
     return AppLocalDataFallback.surahs;
@@ -48,9 +58,14 @@ class AppRemoteDataSourceImpl implements AppRemoteDataSource {
   @override
   Future<List<HadithModel>> getHadiths() async {
     try {
-      final snapshot = await firestore.collection('hadiths').orderBy('id').get();
+      final snapshot = await firestore
+          .collection('hadiths')
+          .orderBy('id')
+          .get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) => HadithModel.fromFirestore(doc)).toList();
+        return snapshot.docs
+            .map((doc) => HadithModel.fromFirestore(doc))
+            .toList();
       }
     } catch (_) {}
     return AppLocalDataFallback.hadiths;
@@ -70,9 +85,14 @@ class AppRemoteDataSourceImpl implements AppRemoteDataSource {
   @override
   Future<List<IslamicEventModel>> getIslamicEvents() async {
     try {
-      final snapshot = await firestore.collection('islamic_events').orderBy('month').get();
+      final snapshot = await firestore
+          .collection('islamic_events')
+          .orderBy('month')
+          .get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) => IslamicEventModel.fromFirestore(doc)).toList();
+        return snapshot.docs
+            .map((doc) => IslamicEventModel.fromFirestore(doc))
+            .toList();
       }
     } catch (_) {}
     return AppLocalDataFallback.islamicEvents;
@@ -81,9 +101,14 @@ class AppRemoteDataSourceImpl implements AppRemoteDataSource {
   @override
   Future<List<IslamicMonthModel>> getIslamicMonths() async {
     try {
-      final snapshot = await firestore.collection('islamic_months').orderBy('id').get();
+      final snapshot = await firestore
+          .collection('islamic_months')
+          .orderBy('id')
+          .get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) => IslamicMonthModel.fromFirestore(doc)).toList();
+        return snapshot.docs
+            .map((doc) => IslamicMonthModel.fromFirestore(doc))
+            .toList();
       }
     } catch (_) {}
     return AppLocalDataFallback.islamicMonths;
@@ -92,9 +117,14 @@ class AppRemoteDataSourceImpl implements AppRemoteDataSource {
   @override
   Future<List<IslamicNameModel>> getIslamicNames() async {
     try {
-      final snapshot = await firestore.collection('islamic_names').orderBy('id').get();
+      final snapshot = await firestore
+          .collection('islamic_names')
+          .orderBy('id')
+          .get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) => IslamicNameModel.fromFirestore(doc)).toList();
+        return snapshot.docs
+            .map((doc) => IslamicNameModel.fromFirestore(doc))
+            .toList();
       }
     } catch (_) {}
     return AppLocalDataFallback.islamicNames;
@@ -105,7 +135,9 @@ class AppRemoteDataSourceImpl implements AppRemoteDataSource {
     try {
       final snapshot = await firestore.collection('zakat_guide').get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) => ZakatGuideModel.fromFirestore(doc)).toList();
+        return snapshot.docs
+            .map((doc) => ZakatGuideModel.fromFirestore(doc))
+            .toList();
       }
     } catch (_) {}
     return AppLocalDataFallback.zakatGuides;
@@ -114,9 +146,14 @@ class AppRemoteDataSourceImpl implements AppRemoteDataSource {
   @override
   Future<List<ReciterModel>> getReciters() async {
     try {
-      final snapshot = await firestore.collection('reciters').orderBy('id').get();
+      final snapshot = await firestore
+          .collection('reciters')
+          .orderBy('id')
+          .get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) => ReciterModel.fromFirestore(doc)).toList();
+        return snapshot.docs
+            .map((doc) => ReciterModel.fromFirestore(doc))
+            .toList();
       }
     } catch (_) {}
     return AppLocalDataFallback.reciters;
@@ -125,9 +162,14 @@ class AppRemoteDataSourceImpl implements AppRemoteDataSource {
   @override
   Future<List<TafsirModel>> getTafasir() async {
     try {
-      final snapshot = await firestore.collection('tafasir').orderBy('id').get();
+      final snapshot = await firestore
+          .collection('tafasir')
+          .orderBy('id')
+          .get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) => TafsirModel.fromFirestore(doc)).toList();
+        return snapshot.docs
+            .map((doc) => TafsirModel.fromFirestore(doc))
+            .toList();
       }
     } catch (_) {}
     return AppLocalDataFallback.tafasir;
@@ -142,27 +184,36 @@ class AppRemoteDataSourceImpl implements AppRemoteDataSource {
           .collection('verses')
           .get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) => AyahModel.fromFirestore(doc)).toList();
+        return snapshot.docs
+            .map((doc) => AyahModel.fromFirestore(doc))
+            .toList();
       }
     } catch (_) {}
 
     // Dynamic API fetch from Al-Quran API for all 114 Surahs if Firestore verses not present yet
     try {
       final response = await http
-          .get(Uri.parse('https://api.alquran.cloud/v1/surah/$surahId'))
+          .get(
+            Uri.parse(
+              'https://api.alquran.cloud/v1/surah//quran-uthmani$surahId',
+            ),
+          )
           .timeout(const Duration(seconds: 8));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         final ayahsJson = data['data']['ayahs'] as List;
         return ayahsJson
-            .map((a) => AyahModel(
-                  number: a['number'] as int,
-                  text: a['text'] as String,
-                  surahId: surahId,
-                  numberInSurah: a['numberInSurah'] as int,
-                  juz: a['juz'] as int,
-                ))
+            .map(
+              (a) => AyahModel(
+                number: a['number'] as int,
+                text: a['text'] as String,
+                surahId: surahId,
+                numberInSurah: a['numberInSurah'] as int,
+                juz: a['juz'] as int,
+                page: a['page'] as int,
+              ),
+            )
             .toList();
       }
     } catch (_) {}

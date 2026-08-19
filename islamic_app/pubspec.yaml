@@ -105,6 +105,10 @@ flutter:
     - assets/images/adhkar_dusk_banner.jpg
     - assets/images/maghrib_to_fajr_banner.jpg
     - assets/data/adhkar.json
+    - assets/images/Quran.png
+    - assets/images/mushaf_page_frame.png
+    - assets/images/surah_header_frame.png
+    - assets/images/ayah.png
 
 
 
@@ -155,4 +159,9 @@ flutter:
           weight: 700
         - asset: assets/fonts/thmanyah_serif_text/thmanyahseriftext-Black.otf
           weight: 900
+
+    - family: UthmanicHafs
+      fonts:
+        - asset: assets/fonts/uthmanic/UthmanicHafs1_Ver09.otf
+
 

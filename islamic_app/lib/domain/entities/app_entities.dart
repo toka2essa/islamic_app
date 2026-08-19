@@ -189,6 +189,7 @@ class Ayah extends Equatable {
   final int surahId;
   final int numberInSurah;
   final int juz;
+  final int page;
 
   const Ayah({
     required this.number,
@@ -196,6 +197,7 @@ class Ayah extends Equatable {
     required this.surahId,
     required this.numberInSurah,
     required this.juz,
+    required this.page,
   });
 
   @override

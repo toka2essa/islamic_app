@@ -241,12 +241,7 @@ class IslamicNameModel extends IslamicName {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'meaning': meaning,
-      'gender': gender,
-    };
+    return {'id': id, 'name': name, 'meaning': meaning, 'gender': gender};
   }
 }
 
@@ -291,6 +286,7 @@ class AyahModel extends Ayah {
     required super.surahId,
     required super.numberInSurah,
     required super.juz,
+    required super.page,
   });
 
   factory AyahModel.fromJson(Map<String, dynamic> json) {
@@ -300,6 +296,7 @@ class AyahModel extends Ayah {
       surahId: json['surahId'] as int? ?? 0,
       numberInSurah: json['numberInSurah'] as int? ?? 0,
       juz: json['juz'] as int? ?? 0,
+      page: json['page'] as int? ?? 0,
     );
   }
 
@@ -315,6 +312,7 @@ class AyahModel extends Ayah {
       'surahId': surahId,
       'numberInSurah': numberInSurah,
       'juz': juz,
+      'page': page,
     };
   }
 }
@@ -343,12 +341,7 @@ class ReciterModel extends Reciter {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'serverUrl': serverUrl,
-      'style': style,
-    };
+    return {'id': id, 'name': name, 'serverUrl': serverUrl, 'style': style};
   }
 }
 
@@ -376,11 +369,6 @@ class TafsirModel extends Tafsir {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'author': author,
-      'language': language,
-    };
+    return {'id': id, 'name': name, 'author': author, 'language': language};
   }
 }
