@@ -57,10 +57,13 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
   List<List<Ayah>> _groupAyahsIntoPages(List<Ayah> ayahs) {
     if (ayahs.isEmpty) return [];
 
-    final pageNumbers = ayahs.map((a) => a.page).toSet();
+    final orderedAyahs = List<Ayah>.from(ayahs)
+      ..sort((a, b) => a.numberInSurah.compareTo(b.numberInSurah));
+
+    final pageNumbers = orderedAyahs.map((a) => a.page).toSet();
     if (pageNumbers.length > 1) {
       final Map<int, List<Ayah>> map = {};
-      for (var a in ayahs) {
+      for (var a in orderedAyahs) {
         map.putIfAbsent(a.page, () => []).add(a);
       }
       final sortedKeys = map.keys.toList()..sort();
@@ -68,11 +71,11 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
     } else {
       final List<List<Ayah>> result = [];
       const itemsPerPage = 12;
-      for (var i = 0; i < ayahs.length; i += itemsPerPage) {
-        final end = (i + itemsPerPage < ayahs.length)
+      for (var i = 0; i < orderedAyahs.length; i += itemsPerPage) {
+        final end = (i + itemsPerPage < orderedAyahs.length)
             ? i + itemsPerPage
-            : ayahs.length;
-        result.add(ayahs.sublist(i, end));
+            : orderedAyahs.length;
+        result.add(orderedAyahs.sublist(i, end));
       }
       return result;
     }
@@ -80,6 +83,8 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
 
   @override
   Widget build(BuildContext context) {
+    final primaryJuz = JuzHelper.getPrimaryJuzNumber(widget.surah.number);
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -143,7 +148,7 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
                       final pageAyahs = pages[pageIndex];
                       final pageJuzNum = pageAyahs.isNotEmpty
                           ? pageAyahs.first.juz
-                          : 1;
+                          : primaryJuz;
                       final displayPageNum =
                           pageAyahs.isNotEmpty && pageAyahs.first.page > 1
                           ? pageAyahs.first.page
@@ -162,11 +167,7 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
                     },
                   ),
                   _buildAnimatedTopBar(),
-                  _buildAnimatedBottomBar(
-                    state.currentAyahs.isNotEmpty
-                        ? state.currentAyahs.first.juz
-                        : 1,
-                  ),
+                  _buildAnimatedBottomBar(primaryJuz),
                 ],
               ),
             );
@@ -232,9 +233,26 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
                 ),
                 child: Column(
                   children: [
+                    // ترويسة أعلى الصفحة
+                    _buildPageHeader(pageJuzNum, widget.surah.name),
+
+                    const SizedBox(height: 4),
+
+                    // فاصل علوي
+                    Container(
+                      height: 0.9,
+                      color: Colors.black.withValues(alpha: 0.3),
+                    ),
+
+                    const SizedBox(height: 4),
+
                     // لافتة السورة والبسملة في الصفحة الأولى
                     if (isFirstPageOfSurah)
-                      SurahHeaderBanner(surah: widget.surah),
+                      SurahHeaderBanner(
+                        surahName: widget.surah.name,
+                        surahNumber: widget.surah.number,
+                        showBismillah: widget.surah.number != 1,
+                      ),
 
                     // نص الآيات
                     Expanded(
@@ -246,12 +264,17 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
                               horizontal: 2.0,
                               vertical: 6.0,
                             ),
-                            child: Text.rich(
-                              TextSpan(children: _buildAyahSpans(pageAyahs)),
-                              textAlign: isSmallContent
-                                  ? TextAlign.center
-                                  : TextAlign.justify,
-                            ),
+                            child: widget.surah.number == 1
+                                ? _buildFatihaAyahs(pageAyahs)
+                                : SelectableText.rich(
+                                    TextSpan(
+                                      children: _buildAyahSpans(pageAyahs),
+                                    ),
+                                    textDirection: TextDirection.rtl,
+                                    textAlign: isSmallContent
+                                        ? TextAlign.center
+                                        : TextAlign.justify,
+                                  ),
                           ),
                         ),
                       ),
@@ -279,12 +302,43 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
     );
   }
 
+  Widget _buildPageHeader(int juzNumber, String surahName) {
+    final cleanName = surahName.replaceAll('سُورَةُ', '').trim();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            'الجُزْءُ ${juzNumber.toArabicDigits()}',
+            style: const TextStyle(
+              fontFamily: 'UthmanHafs',
+              fontSize: 14.5,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+          ),
+          Text(
+            'سُورَةُ $cleanName',
+            style: const TextStyle(
+              fontFamily: 'UthmanHafs',
+              fontSize: 14.5,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildPageFooter(int pageNum) {
     return Center(
       child: Text(
         pageNum.toArabicDigits(),
+        textDirection: TextDirection.ltr,
         style: const TextStyle(
-          fontFamily: 'UthmanicHafs',
+          fontFamily: 'UthmanHafs',
           fontSize: 14,
           fontWeight: FontWeight.bold,
           color: Colors.black,
@@ -294,23 +348,71 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
   }
 
   List<InlineSpan> _buildAyahSpans(List<Ayah> pageAyahs) {
-    final spans = <InlineSpan>[];
+    final List<InlineSpan> spans = [];
 
     for (final ayah in pageAyahs) {
+      final text = _displayAyahText(ayah).trim();
+
+      if (text.isEmpty) continue;
+
+      spans.add(TextSpan(text: '$text\u200F '));
+
       spans.add(
-        TextSpan(
-          text: '${ayah.text} ۝${ayah.numberInSurah.toArabicDigits()} ',
-          style: TextStyle(
-            fontFamily: 'UthmanicHafs',
-            fontSize: _fontSize,
-            color: Colors.black,
-            height: 1.6,
-          ),
+        WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: AyahEndBadge(number: ayah.numberInSurah, fontSize: 20),
         ),
       );
+
+      spans.add(const TextSpan(text: ' \u200F'));
     }
 
     return spans;
+  }
+
+  String _displayAyahText(Ayah ayah) {
+    if (widget.surah.number == 1 ||
+        widget.surah.number == 9 ||
+        ayah.numberInSurah != 1) {
+      return ayah.text;
+    }
+
+    final bismillahPattern = RegExp(
+      r'^[\s\uFEFF\u200B-\u200F]*'
+      r'ب[^\sا-يٱ-ی]*س[^\sا-يٱ-ی]*م[^\sا-يٱ-ی]*[\s\u200B-\u200F]+'
+      r'[اأإآٱ][^\sا-يٱ-ی]*ل[^\sا-يٱ-ی]*ل[^\sا-يٱ-ی]*ه[^\sا-يٱ-ی]*[\s\u200B-\u200F]+'
+      r'[اأإآٱ][^\sا-يٱ-ی]*ل[^\sا-يٱ-ی]*ر[^\sا-يٱ-ی]*ح[^\sا-يٱ-ی]*م[^\sا-يٱ-ی]*ن[^\sا-يٱ-ی]*[\s\u200B-\u200F]+'
+      r'[اأإآٱ][^\sا-يٱ-ی]*ل[^\sا-يٱ-ی]*ر[^\sا-يٱ-ی]*ح[^\sا-يٱ-ی]*[يی][^\sا-يٱ-ی]*م[^\sا-يٱ-ی]*[\s\u200B-\u200F]*',
+    );
+    return ayah.text.replaceFirst(bismillahPattern, '');
+  }
+
+  Widget _buildFatihaAyahs(List<Ayah> pageAyahs) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final ayah in pageAyahs)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: '${ayah.text.trim()}\u200F '),
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: AyahEndBadge(
+                      number: ayah.numberInSurah,
+                      fontSize: _fontSize,
+                    ),
+                  ),
+                ],
+              ),
+              textDirection: TextDirection.rtl,
+              textAlign: TextAlign.center,
+            ),
+          ),
+      ],
+    );
   }
 
   Widget _buildAnimatedTopBar() {
@@ -346,7 +448,15 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
                     ),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
-                  const Spacer(),
+                  Text(
+                    'سُورَةُ ${widget.surah.name.replaceAll('سُورَةُ', '').trim()}',
+                    style: const TextStyle(
+                      fontFamily: 'UthmanHafs',
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
                   const SizedBox(width: 44),
                 ],
               ),
@@ -394,7 +504,7 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
                 Text(
                   '${_fontSize.toInt()}',
                   style: const TextStyle(
-                    fontFamily: 'UthmanicHafs',
+                    fontFamily: 'UthmanHafs',
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
@@ -427,7 +537,7 @@ class _SurahDetailScreenState extends State<SurahDetailScreen>
                     Text(
                       'الحزب ${(primaryJuz * 2).toArabicDigits()}',
                       style: const TextStyle(
-                        fontFamily: 'UthmanicHafs',
+                        fontFamily: 'UthmanHafs',
                         color: Colors.white,
                         fontSize: 14,
                       ),

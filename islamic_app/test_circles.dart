@@ -1,0 +1,1 @@
+import 'dart:convert'; import 'package:http/http.dart' as http; void main() async { final r = await http.get(Uri.parse('https://api.alquran.cloud/v1/surah/2/quran-uthmani')); final t = jsonDecode(r.body)['data']['ayahs'][252]['text']; print(t); }

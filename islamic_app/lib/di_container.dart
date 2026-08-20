@@ -1,6 +1,7 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get_it/get_it.dart';
 
+import 'core/network/rest/api/api_consumer.dart';
+import 'core/network/rest/api/api_consumer_impl.dart';
 import 'domain/repositories/app_repository.dart';
 import 'infrastructure/data_sources/app_remote_data_source.dart';
 import 'infrastructure/repositories/app_repository_impl.dart';
@@ -19,10 +20,9 @@ Future<void> init() async {
 
   // Data sources
   sl.registerLazySingleton<AppRemoteDataSource>(
-    () => AppRemoteDataSourceImpl(firestore: sl()),
+    () => AppRemoteDataSourceImpl(apiConsumer: sl()),
   );
 
   // External
-  final firestore = FirebaseFirestore.instance;
-  sl.registerLazySingleton(() => firestore);
+  sl.registerLazySingleton<ApiConsumer>(() => ApiConsumerImpl());
 }
